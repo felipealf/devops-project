@@ -1,12 +1,42 @@
 from __future__ import annotations
 
+import logging
+import os
+from time import time
+
 from flask import Flask, jsonify, request
 
 
+def configure_logging() -> None:
+    logging.basicConfig(
+        level=os.getenv("LOG_LEVEL", "INFO"),
+        format="%(asctime)s %(levelname)s %(name)s %(message)s",
+    )
+
+
 def create_app() -> Flask:
+    configure_logging()
     app = Flask(__name__)
+    logger = logging.getLogger("task-manager")
+
     app.config["TASKS"] = {}
     app.config["NEXT_ID"] = 1
+
+    @app.before_request
+    def before_request():
+        request.start_time = time()
+
+    @app.after_request
+    def after_request(response):
+        duration_ms = round((time() - request.start_time) * 1000, 2)
+        logger.info(
+            "request method=%s path=%s status=%s duration_ms=%s",
+            request.method,
+            request.path,
+            response.status_code,
+            duration_ms,
+        )
+        return response
 
     @app.get("/health")
     def health():
@@ -84,4 +114,5 @@ app = create_app()
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=False)
+    app_port = int(os.getenv("APP_PORT", "5000"))
+    app.run(host="0.0.0.0", port=app_port, debug=False)

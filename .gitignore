@@ -1,3 +1,11 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+.pytest_cache/
+
 # Terraform
 **/.terraform/*
 *.tfstate
@@ -7,3 +15,13 @@ override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
+
+# Docker
+*.log
+.env
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

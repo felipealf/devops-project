@@ -4,6 +4,8 @@ Projeto focado em praticas de DevOps com:
 - Aplicacao web Python (CRUD de tarefas).
 - Testes automatizados com `pytest`.
 - Pipeline de CI com GitHub Actions.
+- Pipeline de CD com publicacao de imagem Docker no GHCR.
+- Containerizacao com Docker e orquestracao local com Docker Compose.
 - Infraestrutura como codigo com Terraform (AWS).
 
 ## 1. Documentacao de Planejamento
@@ -106,3 +108,31 @@ Variaveis principais:
 - `instance_type`
 - `allowed_ingress_cidr`
 - `key_name`
+
+## 6. Fase 2 - CD, Containers, Monitoramento e Seguranca
+
+### Entrega Continua (CD)
+- Workflow: `.github/workflows/cd.yml`
+- Gatilho: sucesso do workflow de CI na `main`
+- Passos:
+  1. Build da imagem Docker
+  2. Scan de seguranca com Trivy
+  3. Push para GHCR (`latest` e `sha-<commit>`)
+
+### Containers e orquestracao
+- `Dockerfile`
+- `docker-compose.yml`
+- Scripts de deploy:
+  - `scripts/deploy-local.ps1`
+  - `scripts/deploy-local.sh`
+
+Subir localmente com containers:
+
+```bash
+docker compose up --build -d
+curl http://127.0.0.1:5000/health
+```
+
+### Documentacao da fase 2
+- Relatorio detalhado: `docs/RELATORIO_FASE2.md`
+- Fluxograma + demonstracao: `docs/FLUXO_DEVOPS.md`
