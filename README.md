@@ -134,5 +134,6 @@ curl http://127.0.0.1:5000/health
 ```
 
 ### Documentacao da fase 2
+- Relatorio da fase 1: `docs/RELATORIO_FASE1.md`
 - Relatorio detalhado: `docs/RELATORIO_FASE2.md`
 - Fluxograma + demonstracao: `docs/FLUXO_DEVOPS.md`
